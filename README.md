@@ -27,3 +27,18 @@ Illustrative query only: adapt index, fields and threshold to your environment. 
 Define hypothesis → confirm telemetry → write SPL → test in isolated lab → tune false positives → document expected evidence and limitations.
 
 Only sanitized lab results will be published.
+
+## Reproducible offline demo
+
+[View the implementation and self-tests](demo.py). Requires Python 3.10+; no third-party packages, external services or API keys.
+
+```bash
+python demo.py
+python demo.py --self-test
+```
+
+**Observed result:** The synthetic dataset produces one candidate alert with 12 failed logons within a five-minute bucket; a single failure for another account does not alert. The Python model was tested locally, not against a live Splunk instance.
+
+**Validation:** 4 automated self-tests passed locally using Python 3.12 with synthetic fixtures. The demo also ran successfully.
+
+**Scope:** AI-assisted educational implementation. Review before operational use; the broader portfolio roadmap remains in progress.
